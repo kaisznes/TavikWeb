@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TAVIK · La marca de Vark: bots, música y más</title>
+<meta name="description" content="TAVIK es la marca de Vark: TavikBot (WhatsApp), TavikMusic (reproductor) y lo que viene.">
+<meta name="theme-color" content="#07100d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307100d'/%3E%3Cpath d='M12 30h40M14 30c0 12 8 18 18 18s18-6 18-18' fill='none' stroke='%2338ffb3' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#07100d;--card:#0e1d18;--card2:#13291f;--p:#38ffb3;--a:#ffd166;--t:#e8fff5;--m:#8fb5a4;--l:#1f3a2e;--r:14px}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden}
+body{background:radial-gradient(900px 500px at 85% -10%,#12402e 0,transparent 60%),radial-gradient(700px 500px at -10% 110%,#2a2410 0,transparent 55%),var(--bg);color:var(--t);font:15px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+#bg{position:fixed;inset:0;z-index:0;pointer-events:none}
+header,nav,main{position:relative;z-index:1;width:100%;max-width:980px;margin:0 auto}
+header{display:flex;align-items:center;gap:12px;padding:12px 16px 6px}
+.face{width:46px;height:38px;color:var(--p);flex:none;filter:drop-shadow(0 0 8px #38ffb355)}
+.face .e{transform-box:fill-box;transform-origin:center;animation:bl 4.5s infinite}
+.face .b{transform-box:fill-box;transform-origin:center;transition:transform .3s}
+.talk .face .b{animation:br .5s infinite alternate}
+@keyframes bl{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+@keyframes br{to{transform:translateY(-4px) rotate(-4deg)}}
+h1{font-size:1.25rem;letter-spacing:.14em;font-weight:800;line-height:1}
+h1 small{display:block;letter-spacing:0;font-weight:500;font-size:.72rem;color:var(--m);margin-top:3px}
+#say{margin-left:auto;font-size:.8rem;color:var(--a);text-align:right;max-width:46%;min-height:1.2em}
+#say::after{content:"▍";animation:cu 1s steps(1) infinite}
+@keyframes cu{50%{opacity:0}}
+nav{display:flex;gap:6px;overflow-x:auto;padding:8px 16px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:none;background:var(--card);border:1px solid var(--l);border-radius:99px;padding:7px 14px;font-size:.85rem;transition:.2s}
+nav button:hover{border-color:var(--p)}
+nav button.on{background:var(--p);color:#03130c;border-color:var(--p);font-weight:700;box-shadow:0 0 16px #38ffb366}
+main{flex:1;min-height:0;padding:6px 16px 14px;display:flex}
+.pn{display:none;flex:1;min-height:0;flex-direction:column;gap:10px;background:linear-gradient(180deg,#0e1d18ee,#0a1612ee);border:1px solid var(--l);border-radius:20px;padding:14px;animation:in .45s cubic-bezier(.2,.8,.2,1)}
+.pn.on{display:flex}
+@keyframes in{from{opacity:0;transform:translateY(14px) scale(.98)}}
+.sc{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding-right:2px}
+h2{font-size:1.1rem}
+p.m{color:var(--m);font-size:.88rem}
+.bub{display:flex;gap:9px;align-items:flex-end;animation:in .35s both}
+.bub .face{width:30px;height:24px}
+.bub div{background:var(--card2);border:1px solid var(--l);border-radius:16px 16px 16px 4px;padding:9px 13px;max-width:88%;white-space:pre-wrap}
+.bub.me{flex-direction:row-reverse}
+.bub.me div{background:var(--p);color:#03130c;border-radius:16px 16px 4px 16px;font-weight:600}
+.bub.me .face{display:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:9px}
+.tile{background:var(--card2);border:1px solid var(--l);border-radius:var(--r);padding:12px;text-align:left;transition:.25s}
+.tile:hover{transform:translateY(-3px) rotate(-.6deg);border-color:var(--p);box-shadow:0 8px 22px #38ffb322}
+.tile b{display:block;font-size:1.05rem}.tile span{font-size:.78rem;color:var(--m)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{background:var(--p);color:#03130c;border:0;border-radius:10px;padding:8px 14px;font-weight:700;transition:.15s}
+.btn:active{transform:scale(.95)}
+.btn.g{background:transparent;color:var(--t);border:1px solid var(--l)}
+.btn.g:hover{border-color:var(--p)}
+.btn[disabled]{opacity:.35;pointer-events:none}
+.chip{background:transparent;border:1px solid var(--l);color:var(--t);border-radius:99px;padding:4px 12px;font-size:.82rem;transition:.2s}
+.chip.on,.chip:hover{background:var(--card2);border-color:var(--p);color:var(--p)}
+pre{background:#040a08;border:1px solid var(--l);border-left:3px solid var(--p);border-radius:10px;padding:10px 12px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;color:#b8ffe0;overflow-x:auto;white-space:pre}
+.code{position:relative}
+.code .cp{position:absolute;top:6px;right:6px;padding:3px 9px;font-size:.72rem;border-radius:8px;background:#0a1612}
+.code pre{padding-right:70px}
+.bar{height:5px;background:var(--l);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--p),var(--a));transition:width .45s}
+.dots{display:flex;gap:6px;justify-content:center}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--l);transition:.3s}
+.dots i.on{background:var(--p);transform:scale(1.4)}
+input[type=text],input[type=password],select{flex:1;min-width:0;background:#040a08;border:1px solid var(--l);border-radius:10px;padding:9px 12px;outline:0}
+input[type=text]:focus,input[type=password]:focus,select:focus{border-color:var(--p)}
+.item{background:var(--card2);border:1px solid var(--l);border-radius:12px;padding:9px 11px;display:flex;gap:9px;align-items:center;animation:in .3s both}
+.item code{color:var(--p);font:600 13px ui-monospace,Menlo,monospace;white-space:nowrap}
+.item span{flex:1;font-size:.82rem;color:var(--m)}
+.q{background:var(--card2);border:1px solid var(--l);border-radius:12px;overflow:hidden}
+.q>button{width:100%;background:none;border:0;text-align:left;padding:10px 12px;font-weight:600;display:flex;justify-content:space-between;gap:8px}
+.q>button::after{content:"+";color:var(--p);transition:.3s}
+.q.on>button::after{transform:rotate(45deg)}
+.q>div{max-height:0;overflow:hidden;transition:max-height .4s;padding:0 12px;color:var(--m);font-size:.88rem}
+.q.on>div{max-height:220px;padding:0 12px 11px;overflow-y:auto}
+.opt{display:block;width:100%;text-align:left;background:var(--card2);border:1px solid var(--l);border-radius:12px;padding:10px 12px;margin-top:7px;transition:.2s}
+.opt:hover{border-color:var(--p)}.opt.ok{background:#0f5a3a;border-color:var(--p)}.opt.no{background:#5a1f1f;border-color:#ff6b6b;animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.wa{background:#0b141a;border-radius:14px;border:1px solid var(--l);flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.wah{background:#1f2c34;padding:8px 12px;display:flex;align-items:center;gap:9px;font-weight:700}
+.wah .face{width:28px;height:22px}.wah small{display:block;font-weight:400;color:#8fa6b2;font-size:.7rem}
+.wam{flex:1;min-height:0;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:6px}
+.wam .bub div{border-radius:10px;font-size:.88rem}
+.wam .bub.me div{background:#005c4b;color:#e9edef;font-weight:400;border-radius:10px}
+.sticker{font-size:3.4rem;line-height:1}
+#toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,40px);background:var(--p);color:#03130c;font-weight:700;padding:8px 16px;border-radius:99px;opacity:0;transition:.3s;z-index:9}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#sub{padding-top:0;padding-bottom:2px}#sub:empty{display:none}
+#sub button{background:transparent;font-size:.78rem;padding:4px 11px}
+.tag{font-size:.62rem;background:var(--p);color:#03130c;border-radius:99px;padding:1px 7px;margin-left:6px;font-weight:800;vertical-align:middle}.tag.s{background:transparent;border:1px dashed var(--m);color:var(--m)}
+.tile.d{border-style:dashed}
+.mp{background:linear-gradient(135deg,#0f3a2a,#101c2c);border:1px solid var(--l);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:9px}
+.eq{display:flex;gap:3px;align-items:flex-end;height:30px;width:34px;flex:none}.eq i{flex:1;background:var(--p);border-radius:2px;height:6px}
+.eq.on i{animation:eqa .6s infinite alternate}.eq.on i:nth-child(2){animation-duration:.8s}.eq.on i:nth-child(3){animation-duration:.5s}.eq.on i:nth-child(4){animation-duration:.9s}
+@keyframes eqa{to{height:30px}}
+@media(max-width:520px){#say{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<header id="hd">
+<span id="logo"></span>
+<h1>TAVIK<small>por Vark · bots, música y más</small></h1>
+<div id="say"></div>
+</header>
+<nav id="nav"></nav>
+<nav id="sub"></nav>
+<main id="main"></main>
+<div id="toast"></div>
+<script>
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
+const FACE='<svg class="face" viewBox="0 0 256 200" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path class="b" d="M34 80l62 8"/><path class="b" d="M158 86q28-26 74 10"/><g class="e"><path d="M26 100h76c0 32-18 50-38 50S26 132 26 100z"/></g><g class="e"><path d="M158 114h76c0 28-16 46-38 46s-38-18-38-46z"/></g><path d="M100 172l50 22"/></svg>';
+$('#logo').innerHTML=FACE;
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1400)}
+function copy(t){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(()=>{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove()}).finally(()=>toast('¡Copiado! 📋'))}
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const code=c=>`<div class="code"><pre>${esc(c)}</pre><button class="btn g cp" data-c="${esc(c)}">Copiar</button></div>`;
+document.addEventListener('click',e=>{const b=e.target.closest('.cp');if(b)copy(b.dataset.c)});
+
+/* Fondo: partículas de código */
+(()=>{const c=$('#bg'),x=c.getContext('2d');let w,h,P=[];const ch='01/$#{}<>*'.split('');
+function rs(){w=c.width=innerWidth;h=c.height=innerHeight;P=Array.from({length:Math.min(46,w/16|0)},()=>({x:Math.random()*w,y:Math.random()*h,v:.2+Math.random()*.7,c:ch[Math.random()*ch.length|0],s:10+Math.random()*10}))}
+rs();addEventListener('resize',rs);
+(function d(){x.clearRect(0,0,w,h);P.forEach(p=>{p.y+=p.v;if(p.y>h)p.y=-10;x.fillStyle='rgba(56,255,179,.13)';x.font=p.s+'px monospace';x.fillText(p.c,p.x,p.y)});requestAnimationFrame(d)})()})();
+
+/* Tavik habla */
+const frases=['¡Hola! Soy Tavik 😏','Tavik es la marca de Vark','TavikBot + TavikMusic','¿Instalamos el bot?','Pregúntale a la IA','¿Qué sería TavikEditor?','Mantén Termux abierto'];
+let fi=0;function say(t){const el=$('#say');el.textContent='';let i=0;$('#hd').classList.add('talk');clearInterval(say.i);say.i=setInterval(()=>{el.textContent=t.slice(0,++i);if(i>=t.length){clearInterval(say.i);$('#hd').classList.remove('talk')}},35)}
+say(frases[0]);setInterval(()=>say(frases[fi=++fi%frases.length]),6500);
+
+/* Datos */
+const STEPS=[
+['Descarga Termux','Bájalo desde F-Droid o desde los lanzamientos oficiales de GitHub. Evita la versión vieja de Google Play. Ábrelo cuando termine.',''],
+['Actualiza paquetes','Primer comando en Termux. Si pregunta algo, responde con Enter.','pkg update && pkg upgrade -y'],
+['Instala los requisitos','git descarga el bot, nodejs-lts lo ejecuta, python hace de ayudante y ffmpeg convierte multimedia.','pkg install -y git nodejs-lts python ffmpeg'],
+['Descarga TAVIK','Clona el repositorio oficial y entra a su carpeta. Si ya existe la carpeta TavikBot, no vuelvas a clonar: solo entra.','git clone https://github.com/kaisznes/TavikBot.git\ncd TavikBot'],
+['Instala dependencias','Una de Node y otra de Python. Verifica que estés dentro de TavikBot (ls debe mostrar package.json).','npm install\npip install -r requirements.txt'],
+['Primer inicio','TAVIK te pregunta el número del bot y si el dueño es el mismo (s/n). Si dices n, te pide el número del dueño. Escribe el código de país SIN +, espacios ni guiones. Ejemplo: 5550001234567','bash start.sh'],
+['Vincula WhatsApp','Aparece un código de vinculación en Termux: ingrésalo en WhatsApp > Dispositivos vinculados. Deja Termux abierto y para detener el bot usa Ctrl + C.','']];
+const ALL=['pkg update && pkg upgrade -y','pkg install -y git nodejs-lts python ffmpeg','git clone https://github.com/kaisznes/TavikBot.git','cd TavikBot','npm install','pip install -r requirements.txt','bash start.sh'].join('\n');
+const CM=[
+['Sticker','/s','Imagen o video a sticker','🖼️ → 🟩 Sticker creado.'],
+['Sticker','/s <link>','Imagen de un link a sticker','Descargando imagen… ✅ Sticker listo.'],
+['Sticker','/s recortar','Sticker recortado en 1:1','✂️ Sticker 1:1 listo.'],
+['Sticker','/s-a','Video con audio a sticker con audio','🔊 Sticker con audio creado.'],
+['Sticker','/s-a recortar','Sticker con audio en 1:1','✂️🔊 Listo en 1:1.'],
+['Sticker','/stimg','Responde a un sticker y lo vuelve imagen','Sticker → imagen ✅'],
+['Sticker','/stmp4','Sticker a video (beta)','🧪 Beta: intentando convertir a video…'],
+['Media','/cut','Recorta video o imagen a 1:1','✂️ Recorte 1:1 listo.'],
+['Media','/vdmp3','Video a audio','🎵 Audio extraído.'],
+['Media','/tts <texto>','Texto a audio','🗣️ Nota de voz generada.'],
+['Media','/vd <link>','Descarga de enlaces compatibles (requiere yt-dlp)','⬇️ Descargando… (necesita yt-dlp en Termux)'],
+['Social','/novios @usuario','Crea una relación dentro del bot','💕 Relación registrada.'],
+['Social','/romper','Termina la relación','💔 Relación terminada.'],
+['Social','/casarse @usuario','Envía propuesta de matrimonio','💍 Propuesta enviada.'],
+['Info','/menu','Menú por categorías','📜 MENÚ TAVIK\n• Stickers\n• Multimedia\n• Diversión\n• Grupos\n• Admin'],
+['Info','/menuglobal','Lista global de comandos','📚 Lista global de comandos.'],
+['Info','/menuadmin','Comandos de administrador','🛡️ Comandos de admin.'],
+['Info','/version','Versión y novedades','ℹ️ TAVIK Bot · mira /changelog.'],
+['Info','/creador','Info del creador y del pack','👤 Creado por kaisznes.'],
+['Info','/traducir <texto>','Traduce un texto (también /tr)','🌐 Traducción lista.'],
+['Admin','/cooldown 1/2/3/4','Velocidad en grupos: 1 rápido, 2 más lento, 3 uno a la vez, 4 personalizado','⏱️ Cooldown actualizado.'],
+['Admin','/cdsticker <seg>','Tiempo del sticker (solo con cooldown 4)','⏱️ Tiempo de sticker cambiado.'],
+['Admin','/cdmsj <seg>','Tiempo del mensaje del bot','⏱️ Tiempo de mensaje cambiado.'],
+['Admin','/bot on /bot off','Activa o apaga el bot en el grupo (por defecto apagado)','🤖 Bot activado en este grupo.'],
+['Admin','/grupos','Grupos donde está activo','📋 Grupos activos listados.'],
+['Admin','/privado on /privado off','Permite o bloquea comandos por privado','🔒 Ajuste privado guardado.'],
+['Admin','/name-bot <nombre>','Cambia el nombre en los menús','✏️ Nombre actualizado.'],
+['Admin','stname <name> <author>','Nombre y autor del pack de stickers','🏷️ Pack renombrado.'],
+['Termux','pwd','Carpeta actual',''],['Termux','ls','Archivos de la carpeta',''],
+['Termux','cd TavikBot','Entrar a la carpeta del bot',''],
+['Termux','bash start.sh','Comprueba e inicia el bot',''],
+['Termux','bash update.sh','Actualiza manualmente',''],
+['Termux','nano settings.json','Editar números a mano (no es parte de la instalación)',''],
+['Termux','pkg install -y yt-dlp','Para usar /vd',''],
+['Termux','ffmpeg -version','Comprueba FFmpeg','']];
+const ERR=[
+['command not found','Falta un programa. Instala el paquete que corresponda, por ejemplo git:','pkg install -y git'],
+['npm install falla','Estás en la carpeta equivocada. Mira que aparezca package.json y reintenta:','pwd\nls\nnpm install'],
+['Error de Python','Entra a TavikBot y reinstala:','pip install -r requirements.txt'],
+['Error de FFmpeg','Comprueba y, si no aparece, instálalo:','ffmpeg -version\npkg install -y ffmpeg'],
+['/vd no funciona','Instala o actualiza yt-dlp. No todos los enlaces son compatibles.','pkg install -y yt-dlp\nyt-dlp --version'],
+['Ya está ejecutándose','Hay otra sesión abierta. No inicies varias a la vez ni borres archivos de bloqueo sin leer el mensaje.',''],
+['Conflicto al actualizar','Lee el mensaje completo. NO uses git reset --hard, git clean ni push --force. Pide ayuda sin compartir números ni archivos privados.',''],
+['Se cierra solo','1) Ajustes > Apps > Termux > Batería > permitir segundo plano.\n2) Acepta el permiso que Termux pide al final.\n3) Definitivo: agrega un widget de Termux a tu pantalla principal.',''],
+['Cambiar el número','Reinicia la configuración (no basta editar settings.json):','cd ~/TavikBot && echo \'{"PHONE_NUMBER":"","OWNERS":[]}\' > settings.json && bash start.sh']];
+const FAQ=[
+['¿Qué es TAVIK?','Un bot de WhatsApp multifunción hecho en Node.js y Python que corre en Termux. Tiene stickers, herramientas multimedia, juegos, diversión y administración de grupos.'],
+['¿Es gratis?','Sí. Usa la licencia PolyForm Noncommercial 1.0.0: puedes copiarlo, modificarlo y compartirlo gratis, pero no venderlo ni quitar los créditos.'],
+['¿Necesito PC?','No. Todo se hace desde el teléfono con Termux.'],
+['¿Qué hace /s?','Convierte una imagen o video en sticker. Responde a la imagen con /s, o usa /s recortar para 1:1 y /s-a si el video lleva audio.'],
+['¿Cómo actualizo?','Vuelve a iniciar con bash start.sh: TAVIK busca novedades y te pregunta antes de aplicarlas. También puedes usar bash update.sh.'],
+['¿Puedo usar mi número como bot y dueño?','Sí. En el primer inicio responde s a "¿El dueño es el mismo número?".'],
+['¿Por qué el bot no responde en un grupo?','Por defecto viene apagado en grupos. Un admin debe escribir /bot on. Revisa también /cooldown.'],
+['¿Funciona con Termux de Play Store?','No lo recomiendan: está desactualizado. Usa F-Droid o GitHub.'],
+['¿Es seguro?','Nunca publiques settings.json, códigos de vinculación ni carpetas de sesión. Descarga solo del repositorio oficial.'],
+['¿Cómo detengo el bot?','En la sesión de Termux donde corre, pulsa Ctrl + C.']];
+const QZ=[
+['¿Con qué comando conviertes una imagen en sticker?',['/s','/tts','/cut'],0],
+['¿Cómo se escribe el número en el primer inicio?',['+55 500 01234','Con código de país, sin + ni espacios','Sin código de país'],1],
+['¿Dónde se escribe "bash start.sh"?',['En el chat de WhatsApp','En Termux','En Google'],1],
+['¿Qué paquete convierte multimedia?',['ffmpeg','nano','git'],0],
+['¿Cómo detienes el bot?',['Ctrl + C','Reiniciando el teléfono','/stop'],0]];
+const SIM={'/menu':CM[14][3],'/version':'ℹ️ TAVIK Bot · versión actual en /changelog','/ping':'🏓 Pong! Tavik está vivo.'};
+
+/* Paneles */
+const TABS=[['home','🏠 Inicio','home'],['bot','🤖 TavikBot','bot'],['inst','⚙️ Instalar','bot'],['cmd','⌨️ Comandos','bot'],['sim','💬 Probar','bot'],['err','🛠️ Errores','bot'],['faq','❓ Preguntas','bot'],['quiz','🎯 Quiz','bot'],['music','🎵 TavikMusic','music'],['next','🚀 Próximamente','next'],['chat','🧠 Pregunta a la IA','chat'],['vark','👤 Vark','vark']];
+const GR=[['home','🏠 Inicio'],['bot','🤖 TavikBot'],['music','🎵 TavikMusic'],['next','🚀 Próximamente'],['chat','🧠 IA'],['vark','👤 Vark']];
+const M=$('#main'),N=$('#nav'),SB=$('#sub');
+GR.forEach(([id,l])=>{const b=document.createElement('button');b.textContent=l;b.dataset.g=id;N.append(b)});
+TABS.forEach(([id])=>{const s=document.createElement('section');s.className='pn';s.id='p-'+id;M.append(s)});
+function go(id){const t=TABS.find(x=>x[0]===id),g=t[2];$$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.g===g));SB.innerHTML='';if(g==='bot')TABS.filter(x=>x[2]==='bot').forEach(x=>{const b=document.createElement('button');b.textContent=x[0]==='bot'?'📋 Resumen':x[1];b.dataset.t=x[0];b.className=x[0]===id?'on':'';SB.append(b)});$$('.pn').forEach(p=>p.classList.toggle('on',p.id==='p-'+id));if(id!=='home')say(t[1].replace(/^\S+\s/,'')+'… vamos 😎')}
+N.onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.g)};
+SB.onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.t)};
+const bubble=(el,t,me)=>{const d=document.createElement('div');d.className='bub'+(me?' me':'');d.innerHTML=(me?'':FACE)+'<div></div>';d.lastChild.textContent=t;el.append(d);el.scrollTop=1e9;return d};
+
+/* Inicio */
+const tile=(el,id,a,b,cls,tag)=>{const t=document.createElement('button');t.className='tile '+(cls||'');t.innerHTML=`<b>${a}${tag?`<em class="tag ${cls=='d'?'s':''}" style="font-style:normal">${tag}</em>`:''}</b><span>${b}</span>`;if(id)t.onclick=()=>go(id);el.append(t)};
+$('#p-home').innerHTML=`<div class="sc"><div id="hb" style="display:flex;flex-direction:column;gap:8px"></div><div class="grid" id="hg"></div><div class="row"><span class="chip">✨ Marca de Vark</span><span class="chip">2 proyectos activos</span><span class="chip">📱 Pensado para el móvil</span></div><div class="row"><button class="btn" id="fact">🎲 Dato curioso</button><a class="btn g" style="text-decoration:none" href="https://github.com/kaisznes" target="_blank" rel="noopener">⭐ GitHub de Vark</a></div></div>`;
+[['bot','🤖 TavikBot','Bot de WhatsApp','','ACTIVO'],['music','🎵 TavikMusic','Reproductor de música','','ACTIVO'],['next','🎬 TavikEditor','Y lo que venga después','d','IDEA'],['chat','🧠 Pregunta a la IA','Tavik te responde','',''],['vark','👤 Vark','La persona detrás','','']].forEach(a=>tile($('#hg'),a[0],a[1],a[2],a[3],a[4]));
+(async()=>{const h=$('#hb');for(const t of ['¡Hola! Soy TAVIK 😏 No soy solo un bot: Tavik es la marca de Vark, mi creador, y la cara de todo lo que hace.','Hoy hay dos proyectos activos: TavikBot (WhatsApp) y TavikMusic (reproductor). Si mañana hay un editor de video, se llamará TavikEditor. ¿Qué quieres ver?']){await new Promise(r=>setTimeout(r,700));bubble(h,t)}})();
+const DATOS=['Con /s-a conviertes un video con audio en sticker con audio.','El bot viene apagado en grupos: un admin debe usar /bot on.','Todo lo de Vark se llama Tavik + lo que hace.','TavikMusic guarda tu música en tu propio dispositivo.','En TavikMusic puedes escribir letras con tiempos.','Puedes renombrar tus stickers con stname <name> <author>.','TavikMusic tiene temporizador de sueño y ecualizador.'];
+let di=0;$('#fact').onclick=()=>{const t=DATOS[di++%DATOS.length];bubble($('#hb'),'💡 '+t);say(t)};
+const acc=(el,items)=>items.forEach(([q,a])=>{const d=document.createElement('div');d.className='q';d.innerHTML=`<button>${q}</button><div>${a}</div>`;d.firstChild.onclick=()=>{const o=d.classList.contains('on');$$('.q',el).forEach(x=>x.classList.remove('on'));if(!o)d.classList.add('on')};el.append(d)});
+
+/* TavikBot (resumen) */
+$('#p-bot').innerHTML=`<div class="sc"><div class="bub">${FACE}<div>TavikBot es el bot de WhatsApp de Vark: multifunción, hecho en Node.js y Python, y corre en Termux. Stickers, audios, juegos, diversión y administración de grupos. Elige qué quieres hacer 👇</div></div><div class="grid" id="bt"></div><div class="row"><a class="btn" style="text-decoration:none" href="https://github.com/kaisznes/TavikBot" target="_blank" rel="noopener">📦 Repositorio</a><span class="chip">🆓 PolyForm Noncommercial</span><span class="chip">${CM.filter(c=>c[0]!='Termux').length} comandos</span></div></div>`;
+[['inst','⚙️ Instalar','7 pasos para Termux'],['cmd','⌨️ Comandos','Busca y copia'],['sim','💬 Probar','Simulador de WhatsApp'],['err','🛠️ Errores','Soluciones rápidas'],['faq','❓ Preguntas','Lo más común'],['quiz','🎯 Quiz','¿Ya eres experto?']].forEach(a=>tile($('#bt'),...a));
+
+/* TavikMusic */
+const MUSIC_URL='https://kaisznes.github.io/TavikMusic/';
+const MF=[['📁','Biblioteca local','Añade tus propios archivos de audio: quedan guardados en tu dispositivo, con biblioteca alfabética y recientes.'],['🎶','Playlists','Crea playlists, ponles nombre y portada.'],['📝','Letras','Escribe la letra con tiempos (texto 0:05 a 0:10) o deja que la busque automáticamente.'],['🎚️','Ecualizador','Ajusta el sonido con el ecualizador integrado.'],['😴','Temporizador','Programa que la música se apague sola cuando te duermas.'],['🔀','Modos','Modo aleatorio y repetir una canción.'],['🎨','Personalización','Cambia tema, color de acento, fondo y logo.'],['📲','Instalable','Instálala como app desde el menú de tu navegador y úsala en pantalla completa.']];
+const DEMO=[['Lo-fi nocturno','Pista demo 1',187],['Ruta 66','Pista demo 2',214],['Amanecer','Pista demo 3',165]];
+$('#p-music').innerHTML=`<div class="sc"><div class="bub">${FACE}<div>TavikMusic es mi reproductor: tu música, tus playlists y tus letras en una app tuya. Pulsa play en la demo y toca cada función 👇</div></div><div class="mp"><div class="row" style="flex-wrap:nowrap"><div class="eq" id="eq"><i></i><i></i><i></i><i></i><i></i></div><div style="flex:1;min-width:0"><b id="mt"></b><p class="m" id="ma"></p></div><button class="btn" id="mpl">▶</button></div><div class="bar"><i id="mb"></i></div><div class="row" id="mc"></div></div><div class="grid" id="mf"></div><div id="mx"></div><div class="row"><a class="btn" id="mo" style="text-decoration:none" target="_blank" rel="noopener">🎧 Abrir TavikMusic</a><button class="btn g" id="mi">📲 Cómo instalarla</button></div></div>`;
+(()=>{let t=0,pl=0,pr=0;const r=()=>{$('#mt').textContent=DEMO[t][0];$('#ma').textContent=DEMO[t][1]+' · demo visual, no suena';$('#mb').style.width=pr/DEMO[t][2]*100+'%';$('#mpl').textContent=pl?'⏸':'▶';$('#eq').classList.toggle('on',!!pl)};
+$('#mo').href=MUSIC_URL;$('#mpl').onclick=()=>{pl=!pl;r()};
+DEMO.forEach((d,k)=>{const b=document.createElement('button');b.className='chip';b.textContent=d[0];b.onclick=()=>{t=k;pr=0;pl=1;r()};$('#mc').append(b)});
+setInterval(()=>{if(!pl)return;pr+=3;if(pr>=DEMO[t][2]){t=(t+1)%DEMO.length;pr=0}r()},300);
+MF.forEach(([i,a,d])=>{const b=document.createElement('button');b.className='tile';b.innerHTML=`<b>${i} ${a}</b>`;b.onclick=()=>{$('#mx').innerHTML='';bubble($('#mx'),i+' '+a+': '+d);say(a+'…')};$('#mf').append(b)});
+$('#mi').onclick=()=>{$('#mx').innerHTML='';bubble($('#mx'),'Abre TavikMusic en tu navegador y busca "Instalar aplicación" o "Añadir a pantalla de inicio" en el menú ⋮. Después ábrela desde tu pantalla principal.')};r()})();
+
+/* Próximamente */
+$('#p-next').innerHTML=`<div class="sc"><div class="bub">${FACE}<div>La regla de la marca es simple: todo lo nuevo se llama Tavik + lo que hace. Un editor de video sería TavikEditor. Prueba el generador de nombres 👇</div></div><div class="grid" id="nl"></div><div class="row"><input type="text" id="ng" placeholder="¿Qué haría Tavik? ej: fotos, notas"><button class="btn" id="nb">Crear nombre</button></div><div class="row" id="nc"></div><div id="no"></div></div>`;
+[['','✅ TavikBot','WhatsApp','', 'ACTIVO'],['','✅ TavikMusic','Reproductor','','ACTIVO'],['','🎬 TavikEditor','Editor de video (ejemplo)','d','IDEA'],['','➕ Tu idea','Usa el generador','d','']].forEach(a=>tile($('#nl'),...a));
+(()=>{const mk=w=>{w=w.trim().replace(/[^\p{L}\p{N}]/gu,'');if(!w)return toast('Escribe una idea 🙂');const n='Tavik'+w[0].toUpperCase()+w.slice(1).toLowerCase();$('#no').innerHTML='';bubble($('#no'),'✨ '+n+'\nLa versión de Tavik para «'+w+'».');const c=document.createElement('button');c.className='btn g';c.textContent='Copiar nombre';c.onclick=()=>copy(n);$('#no').append(c);say(n+' suena bien 😎')};
+['editor','fotos','notas','juegos','radio'].forEach(w=>{const b=document.createElement('button');b.className='chip';b.textContent=w;b.onclick=()=>mk(w);$('#nc').append(b)});
+$('#nb').onclick=()=>mk($('#ng').value);$('#ng').onkeydown=e=>{if(e.key=='Enter')mk($('#ng').value)}})();
+
+/* Vark */
+$('#p-vark').innerHTML=`<div class="sc"><div class="bub">${FACE}<div>Detrás de Tavik hay una persona: Vark. Tavik es su cara en todo lo que hace.</div></div><div id="vk" style="display:flex;flex-direction:column;gap:8px"></div><div class="row"><a class="btn" style="text-decoration:none" href="https://github.com/kaisznes" target="_blank" rel="noopener">GitHub · kaisznes</a></div></div>`;
+acc($('#vk'),[['¿Quién es Vark?','El creador. Hace bots, apps y experimentos, y todo lo firma con la cara de Tavik.'],['¿Qué significa Tavik?','Es la marca: la cara de todas las cosas que hace Vark. Cada proyecto lleva Tavik + lo que hace.'],['¿Cómo se nombran los proyectos?','Tavik + función: TavikBot (bot), TavikMusic (música). Un editor de video sería TavikEditor.'],['¿Qué hay hecho hasta ahora?','TavikBot, un bot de WhatsApp multifunción para Termux, y TavikMusic, un reproductor de música instalable como app.'],['¿Dónde está el código?','TavikBot está en github.com/kaisznes/TavikBot.']]);
+
+/* Instalar */
+(()=>{const p=$('#p-inst');let i=0;p.innerHTML=`<div class="row"><h2>Instalación paso a paso</h2><button class="btn g" id="all" style="margin-left:auto">📋 Copiar todo</button></div><div class="bar"><i id="pb"></i></div><div class="sc" id="st"></div><div class="dots" id="dt"></div><div class="row" style="justify-content:space-between"><button class="btn g" id="pv">← Atrás</button><label class="chip"><input type="checkbox" id="yt"> + yt-dlp (/vd)</label><button class="btn" id="nx">Siguiente →</button></div>`;
+const r=()=>{const [t,d,c]=STEPS[i];$('#pb').style.width=(i+1)/STEPS.length*100+'%';$('#st').innerHTML=`<p class="m">PASO ${i+1} DE ${STEPS.length}</p><h2>${t}</h2><div class="bub" style="margin-top:4px">${FACE}<div>${esc(d)}</div></div>${c?code(c):''}${i==5?'<p class="m">Para cambiar de número después, mira la pestaña Errores.</p>':''}${i==6?'<p class="m">🎉 ¡Listo! Escribe /menu en WhatsApp.</p>':''}`;$('#dt').innerHTML=STEPS.map((_,k)=>`<i class="${k==i?'on':''}"></i>`).join('');$('#pv').disabled=!i;$('#nx').textContent=i==6?'🎉 Terminar':'Siguiente →'};
+$('#pv').onclick=()=>{i--;r()};$('#nx').onclick=()=>{if(i==6){toast('¡Bot instalado! 🚀');say('¡Gracias por instalarme!');go('sim')}else{i++;r()}};
+$('#all').onclick=()=>copy(ALL+($('#yt').checked?'\npkg install -y yt-dlp':''));$('#yt').onchange=()=>toast($('#yt').checked?'yt-dlp se añade al copiar todo':'Sin yt-dlp');r()})();
+
+/* Comandos */
+(()=>{const p=$('#p-cmd');let cat='Todos',q='';const cats=['Todos','Sticker','Media','Social','Info','Admin','Termux'];
+p.innerHTML=`<input type="text" id="qs" placeholder="🔎 Buscar comando…"><div class="row" id="cc"></div><div class="sc" id="cl"></div>`;
+cats.forEach(c=>{const b=document.createElement('button');b.className='chip'+(c==cat?' on':'');b.textContent=c;b.onclick=()=>{cat=c;$$('#cc .chip').forEach(x=>x.classList.toggle('on',x===b));r()};$('#cc').append(b)});
+function r(){const l=CM.filter(c=>(cat=='Todos'||c[0]==cat)&&(c[1]+c[2]).toLowerCase().includes(q));$('#cl').innerHTML=l.length?'':'<p class="m">Nada por aquí… prueba otra búsqueda 🤔</p>';l.forEach(c=>{const d=document.createElement('div');d.className='item';d.innerHTML=`<code>${esc(c[1])}</code><span>${esc(c[2])}</span><button class="btn g" style="padding:4px 10px">Copiar</button>`;$('button',d).onclick=()=>copy(c[1]);if(c[3]){const b=document.createElement('button');b.className='btn';b.style.padding='4px 10px';b.textContent='Probar';b.onclick=()=>{go('sim');send(c[1].split(' ')[0])};d.append(b)}$('#cl').append(d)})}
+$('#qs').oninput=e=>{q=e.target.value.toLowerCase();r()};r()})();
+
+/* Simulador */
+$('#p-sim').innerHTML=`<div class="wa"><div class="wah">${FACE}<div>TAVIK<small>en línea · simulador</small></div></div><div class="wam" id="wm"></div></div><div class="row" id="sq"></div><div class="row"><input type="text" id="si" placeholder="Escribe un comando, ej: /menu"><button class="btn" id="ss">Enviar</button></div>`;
+['/menu','/s','/tts hola','/novios @amigo','/version','/ping'].forEach(c=>{const b=document.createElement('button');b.className='chip';b.textContent=c;b.onclick=()=>send(c);$('#sq').append(b)});
+function send(t){t=t.trim();if(!t)return;const m=$('#wm');bubble(m,t,1);const k=t.split(' ')[0].toLowerCase();setTimeout(()=>{const c=CM.find(x=>x[1].split(' ')[0]==k&&x[3]);const r=SIM[k]||(c&&c[3])||(k[0]=='/'?'🤔 Ese comando no lo conozco. Prueba /menu':'Para hablar conmigo usa la pestaña "🧠 IA" 😉');bubble(m,r);if(k=='/s'||k=='/stimg'){bubble(m,'😎').lastChild.className='sticker'}},500)}
+$('#ss').onclick=()=>{send($('#si').value);$('#si').value=''};$('#si').onkeydown=e=>{if(e.key=='Enter')$('#ss').click()};
+setTimeout(()=>bubble($('#wm'),'Escribe un comando y te respondo como lo haría en WhatsApp 👇'),300);
+
+/* Errores */
+(()=>{const p=$('#p-err');p.innerHTML=`<h2>¿Algo salió mal?</h2><div class="row" id="eb"></div><div class="sc" id="eo"><p class="m">Elige tu problema y te doy la solución.</p></div>`;
+ERR.forEach(([t,d,c])=>{const b=document.createElement('button');b.className='chip';b.textContent=t;b.onclick=()=>{$$('#eb .chip').forEach(x=>x.classList.toggle('on',x===b));$('#eo').innerHTML=`<h2>${t}</h2><div class="bub">${FACE}<div>${esc(d)}</div></div>${c?code(c):''}`};$('#eb').append(b)})})();
+
+/* FAQ */
+$('#p-faq').innerHTML='<h2>Preguntas frecuentes</h2><div class="sc" id="fq"></div>';
+FAQ.forEach(([q,a])=>{const d=document.createElement('div');d.className='q';d.innerHTML=`<button>${q}</button><div>${a}</div>`;$('button',d).onclick=()=>{const o=d.classList.contains('on');$$('.q').forEach(x=>x.classList.remove('on'));if(!o)d.classList.add('on')};$('#fq').append(d)});
+
+/* Quiz */
+(()=>{const p=$('#p-quiz');let i=0,s=0;function r(){if(i>=QZ.length){p.innerHTML=`<div class="sc" style="align-items:center;justify-content:center;text-align:center"><h2 style="font-size:2rem">${s}/${QZ.length}</h2><p>${s==5?'¡Eres un experto en Tavik! 🏆':s>=3?'¡Bien! Repasa las preguntas 💪':'Revisa el tutorial y vuelve a intentarlo 📚'}</p><button class="btn" id="rq">Repetir</button></div>`;$('#rq').onclick=()=>{i=s=0;r()};return}
+const [q,o,c]=QZ[i];p.innerHTML=`<div class="bar"><i style="width:${i/QZ.length*100}%"></i></div><div class="sc"><p class="m">PREGUNTA ${i+1}/${QZ.length}</p><h2>${q}</h2><div id="qo"></div></div>`;
+o.forEach((t,k)=>{const b=document.createElement('button');b.className='opt';b.textContent=t;b.onclick=()=>{if($('.ok',p)||$('.no',p))return;if(k==c){b.classList.add('ok');s++}else{b.classList.add('no');$$('.opt',p)[c].classList.add('ok')}setTimeout(()=>{i++;r()},1100)};$('#qo').append(b)})}r()})();
+
+/* Chat con Tavik */
+const KB=[
+[/music|música|musica|reproduc|canci/,'TavikMusic es el reproductor de Tavik: biblioteca local, playlists, letras, ecualizador, temporizador de sueño y se instala como app. Mira la pestaña TavikMusic.'],
+[/vark|marca|editor|proyectos|tavik es/,'Tavik es la marca de Vark: todo lo que hace lleva Tavik + lo que hace. Hoy hay TavikBot y TavikMusic; un editor de video sería TavikEditor.'],
+[/instal|termux|empez|comenz/,'Ve a la pestaña Instalar: son 7 pasos con código para copiar. Resumen: actualiza paquetes, instala git/nodejs-lts/python/ffmpeg, clona el repo, npm install, pip install y bash start.sh.'],
+[/sticker|\bs\b|stick/,'Responde a una imagen con /s. Usa /s recortar para 1:1, /s-a para video con audio, /stimg para volver imagen un sticker y stname para cambiar el nombre del pack.'],
+[/numero|número|vincul|codigo|código/,'El primer inicio te pide el número con código de país, sin +, espacios ni guiones. Luego te sale un código de vinculación para WhatsApp. Para cambiar de número usa la pestaña Errores > Cambiar el número.'],
+[/actualiz|update|nueva/,'Ejecuta bash start.sh o bash update.sh. Te muestro las novedades y te pregunto antes de aplicar.'],
+[/grupo|admin|cooldown|bot on/,'En grupos viene apagado: un admin usa /bot on. Con /cooldown 1-4 controlas la velocidad y /menuadmin muestra todos los comandos de administrador.'],
+[/audio|tts|voz|mp3/,'/tts <texto> convierte texto a audio y /vdmp3 saca el audio de un video.'],
+[/descarg|vd|yt|link|video/,'/vd <link> descarga de enlaces compatibles, pero necesita yt-dlp: pkg install -y yt-dlp. No todos los sitios funcionan.'],
+[/segundo plano|cierra|apaga|bater/,'Permite procesos en segundo plano para Termux en Ajustes > Batería, acepta el permiso al terminar la instalación y agrega un widget de Termux a tu pantalla.'],
+[/licen|vend|gratis|precio/,'Es gratis bajo PolyForm Noncommercial 1.0.0: puedes usarlo y modificarlo, pero no venderlo ni quitar los créditos.'],
+[/novi|casar|romper|amor/,'/novios @usuario crea una relación, /casarse @usuario envía propuesta y /romper la termina. 💕'],
+[/hola|buenas|hey|que tal|qué tal/,'¡Hola! 😏 Pregúntame cómo instalarme, qué comandos tengo o cómo arreglar un error.'],
+[/gracias|thx/,'¡De nada! Para eso estoy. 😎'],
+[/quien|quién|creador|kaisznes/,'Me creó Vark (en GitHub: kaisznes). Mi repositorio es github.com/kaisznes/TavikBot.']];
+const PROV={gemini:{n:'Google Gemini',m:['gemini-2.5-flash','gemini-2.5-flash-lite'],u:'https://aistudio.google.com/apikey'},groq:{n:'Groq',m:['llama-3.3-70b-versatile','llama-3.1-8b-instant'],u:'https://console.groq.com/keys'},openrouter:{n:'OpenRouter',m:['meta-llama/llama-3.3-70b-instruct:free','google/gemma-3-27b-it:free'],u:'https://openrouter.ai/keys'}};
+const sysPrompt=()=>`Eres TAVIK, el bot de WhatsApp de la marca Tavik, que pertenece a Vark (su creador; en GitHub: kaisznes). Respondes SIEMPRE en español, corto, cercano y con un toque de humor, como un bot de WhatsApp: texto plano y emojis, sin markdown ni listas largas.
+Tu trabajo: explicar cómo usar tus comandos, instalarte en Termux, resolver errores y contar sobre la marca. Si preguntan por un comando, di qué hace, su sintaxis exacta y un ejemplo de mensaje, y avisa si hay que responder a una imagen/video/sticker o ser admin. Usa SOLO la información de abajo; si no sabes algo, dilo y sugiere /menu. No inventes comandos. Nunca pidas números de teléfono ni códigos de vinculación. Si la pregunta es ambigua, haz UNA sola pregunta corta para aclararla.
+MARCA: Tavik es la marca de Vark; los proyectos se llaman Tavik + función. Activos: TavikBot (bot de WhatsApp, Node.js + Python, Termux, licencia PolyForm Noncommercial, repo github.com/kaisznes/TavikBot) y TavikMusic (reproductor de música instalable: biblioteca local, playlists con portada, letras con tiempos, ecualizador, temporizador de sueño, modo aleatorio, temas y personalización; página: https://kaisznes.github.io/TavikMusic/). Un editor de video sería TavikEditor (solo es un ejemplo, no existe).
+COMANDOS (WhatsApp y Termux):
+${CM.map(c=>`${c[1]} — ${c[2]}`).join('\n')}
+INSTALACIÓN:
+${STEPS.map((x,k)=>`${k+1}. ${x[0]}: ${x[1]} ${x[2].replace(/\n/g,' ; ')}`).join('\n')}
+ERRORES:
+${ERR.map(x=>`${x[0]}: ${x[1]} ${x[2].replace(/\n/g,' ; ')}`).join('\n')}
+PREGUNTAS:
+${FAQ.map(x=>`${x[0]} ${x[1]}`).join('\n')}`;
+(()=>{const p=$('#p-chat'),hist=[];let C={p:'gemini',m:PROV.gemini.m[0],k:''},saved=0;
+try{const o=JSON.parse(localStorage.getItem('tavik_ai')||'null');if(o&&PROV[o.p]){C=o;saved=1}}catch(e){}
+p.innerHTML=`<div class="row"><span class="chip" id="cst"></span><button class="btn g" id="ct" style="margin-left:auto">⚙️ Conectar IA</button></div><div id="cf" style="display:none;flex-direction:column;gap:8px"><p class="m">Elige un proveedor con plan gratis y pega tu API key. Se queda en tu navegador y solo se envía al proveedor que elijas.</p><div class="row"><select id="cp">${Object.entries(PROV).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('')}</select><input type="text" id="cmo" list="cml" placeholder="Modelo"><datalist id="cml"></datalist></div><div class="row"><input type="password" id="ck" placeholder="Pega tu API key" autocomplete="off"><a id="cg" class="btn g" style="text-decoration:none" target="_blank" rel="noopener">Conseguir key</a></div><div class="row"><label class="chip"><input type="checkbox" id="cr"> Recordar en este dispositivo</label><button class="btn" id="cv">Guardar</button><button class="btn g" id="cd">Desconectar</button></div><p class="m">Los modelos gratis cambian: si uno falla, escribe otro ID de modelo del proveedor.</p></div><div class="sc" id="cm"></div><div class="row" id="cq"></div><div class="row"><input type="text" id="ci" placeholder="Pregúntame: ¿cómo uso /s-a?"><button class="btn" id="cs">Enviar</button></div>`;
+const m=$('#cm'),ui=()=>{$('#cp').value=C.p;$('#cmo').value=C.m;$('#cml').innerHTML=PROV[C.p].m.map(x=>`<option value="${x}">`).join('');$('#cg').href=PROV[C.p].u;$('#ck').value=C.k;$('#cr').checked=!!saved;$('#cst').textContent=C.k?`🟢 ${PROV[C.p].n} · ${C.m}`:'⚪ Modo básico (sin IA)'};
+ui();loadModels();if(!C.k)$('#cf').style.display='flex';
+$('#ct').onclick=()=>{const c=$('#cf');c.style.display=c.style.display=='flex'?'none':'flex'};
+$('#cp').onchange=e=>{C.p=e.target.value;C.m=PROV[C.p].m[0];ui();loadModels()};
+$('#cv').onclick=()=>{C={p:$('#cp').value,m:$('#cmo').value.trim()||PROV[$('#cp').value].m[0],k:$('#ck').value.trim()};saved=$('#cr').checked;try{saved&&C.k?localStorage.setItem('tavik_ai',JSON.stringify(C)):localStorage.removeItem('tavik_ai')}catch(e){}ui();loadModels();$('#cf').style.display='none';toast(C.k?'IA conectada 🧠':'Falta la API key');if(C.k)bubble(m,'¡Conectado! Ahora te respondo con IA. Pregúntame cómo usar cualquier comando 😎')};
+$('#cd').onclick=()=>{C.k='';saved=0;try{localStorage.removeItem('tavik_ai')}catch(e){}ui();toast('IA desconectada')};
+async function loadModels(){if(!C.k)return;try{let l;
+if(C.p=='gemini'){const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=100',{headers:{'x-goog-api-key':C.k}});if(!r.ok)throw 0;l=(await r.json()).models.filter(x=>(x.supportedGenerationMethods||[]).includes('generateContent')&&/gemini|gemma/.test(x.name)&&!/image|tts|live|embed|aqa|veo/.test(x.name)).map(x=>x.name.replace('models/',''))}
+else{const r=await fetch(C.p=='groq'?'https://api.groq.com/openai/v1/models':'https://openrouter.ai/api/v1/models',{headers:{Authorization:'Bearer '+C.k}});if(!r.ok)throw 0;l=(await r.json()).data.filter(x=>C.p=='groq'?!/whisper|guard|tts|orpheus|playai/i.test(x.id):/:free$/.test(x.id)).map(x=>x.id)}
+l.sort();if(!l.length)return;$('#cml').innerHTML=l.map(x=>`<option value="${x}">`).join('');
+if(!l.includes(C.m)){C.m=l.find(x=>/flash|llama.*(70|3\.)|gpt-oss/i.test(x))||l[0];if(saved){try{localStorage.setItem('tavik_ai',JSON.stringify(C))}catch(e){}}ui();$('#cml').innerHTML=l.map(x=>`<option value="${x}">`).join('')}}catch(e){}}
+async function callAI(){const h=hist.slice(-10);let r,j;
+if(C.p=='gemini'){r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(C.m)}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':C.k},body:JSON.stringify({systemInstruction:{parts:[{text:sysPrompt()}]},contents:h.map(x=>({role:x.r=='user'?'user':'model',parts:[{text:x.t}]}))})});j=await r.json();if(!r.ok)throw new Error(j.error&&j.error.message||r.status);return(j.candidates&&j.candidates[0].content.parts.map(x=>x.text).join(''))||'(sin respuesta)'}
+r=await fetch(C.p=='groq'?'https://api.groq.com/openai/v1/chat/completions':'https://openrouter.ai/api/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+C.k},body:JSON.stringify({model:C.m,messages:[{role:'system',content:sysPrompt()},...h.map(x=>({role:x.r,content:x.t}))]})});j=await r.json();if(!r.ok)throw new Error(j.error&&j.error.message||r.status);return(j.choices&&j.choices[0].message.content)||'(sin respuesta)'}
+async function ask(t){t=t.trim();if(!t)return;bubble(m,t,1);hist.push({r:'user',t});const d=bubble(m,'…');let a;
+if(C.k){try{a=await callAI()}catch(e){const em=String(e.message);a='⚠️ '+(/429|quota|rate/i.test(em)?'Llegaste al límite gratuito: espera un momento o cambia de modelo en ⚙️ Conectar IA.':/401|403|api key|invalid/i.test(em)?'Tu API key no fue aceptada: revísala en ⚙️ Conectar IA.':/404|not found|no longer/i.test(em)?'Ese modelo ya no está disponible: elige otro en ⚙️ Conectar IA.':'No pude hablar con la IA: '+em);hist.pop()}}
+else{await new Promise(r=>setTimeout(r,600));const k=KB.find(x=>x[0].test(t.toLowerCase()));a=k?k[1]:'Mmm, eso no lo tengo claro 🤔 Conecta una IA en ⚙️ Conectar IA para que te responda mejor, o prueba con: instalar, stickers, grupos, errores, música.'}
+if(!a.startsWith('⚠️'))hist.push({r:'assistant',t:a});d.lastChild.textContent=a;say(a.slice(0,40)+'…');m.scrollTop=1e9}
+bubble(m,C.k?'Soy TAVIK 😎 Pregúntame cómo usar un comando, cómo instalarme o qué es TavikMusic.':'Soy TAVIK 😎 Ahora respondo en modo básico. Conecta una IA gratis con ⚙️ y te explico cualquier comando con calma.');
+['¿Cómo uso /s-a?','¿Cómo funciona /cooldown?','¿Cómo instalo el bot?','¿Qué es TavikMusic?','¿Quién es Vark?','No responde en grupos'].forEach(t=>{const b=document.createElement('button');b.className='chip';b.textContent=t;b.onclick=()=>ask(t);$('#cq').append(b)});
+$('#cs').onclick=()=>{ask($('#ci').value);$('#ci').value=''};$('#ci').onkeydown=e=>{if(e.key=='Enter')$('#cs').click()}})();
+go('home');
+</script>
+</body>
+</html>
