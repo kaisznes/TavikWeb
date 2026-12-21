@@ -1,0 +1,4 @@
+# Cambia True por False para desactivar esto en la pagina
+activo = True
+# Mensaje opcional que se muestra cuando esta desactivado:
+mensaje = 
