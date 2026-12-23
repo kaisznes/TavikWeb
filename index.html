@@ -349,7 +349,7 @@ function hList(){const l=LS.g();$('#chl').innerHTML=l.length?l.map(c=>`<div clas
 $('#chs').onclick=()=>{const b=$('#chl');if(b.style.display=='flex')return b.style.display='none';hList();b.style.display='flex'};
 $('#chl').onclick=e=>{const o=e.target.closest('[data-o]'),x=e.target.closest('[data-x]'),a=e.target.closest('[data-xa]');if(o)openChat(+o.dataset.o);else if(x){LS.s(LS.g().filter(c=>String(c.id)!==x.dataset.x));hList()}else if(a&&confirm('¿Borrar todos los chats guardados?')){LS.s([]);hList()}};
 $('#cnw').onclick=()=>{cid=Date.now();hist.length=0;m.innerHTML='';IMG='';$('#cpv').style.display='none';$('#chl').style.display='none';welcome();toast('Chat nuevo ✨')};
-const LK={bot:'https://github.com/kaisznes/TavikBot',music:MUSIC_URL,github:'https://github.com/kaisznes',global:PGURL};
+const LK={bot:'https://github.com/varkgb/TavikBot',music:MUSIC_URL,github:'https://github.com/varkgb',global:PGURL};
 const KWR=/(&quot;(?:(?!&quot;).)*&quot;|'[^'\n]*')|((?:#|\/\/).*$)|\b(def|class|return|if|elif|else|for|while|import|from|as|in|not|and|or|try|except|finally|with|lambda|const|let|var|function|async|await|new|True|False|None|true|false|null|undefined|print|console|export|default|break|continue|pass|raise|yield|self|this)\b|\b(\d+\.?\d*)\b/gm;
 const hl=c=>esc(c).replace(KWR,(m,q,cm,k)=>q?`<i class="ts">${m}</i>`:cm?`<i class="tc">${m}</i>`:k?`<i class="tk">${m}</i>`:`<i class="tn">${m}</i>`);
 const fmt=t=>{const B=[];t=t.replace(/```([\w+-]*)\n?([\s\S]*?)(?:```|$)/g,(_,l,c)=>{B.push([l,c.replace(/\n+$/,'')]);return'\u0000'+(B.length-1)+'\u0000'});
@@ -358,7 +358,7 @@ const shrink=f=>new Promise(r=>{const u=URL.createObjectURL(f),i=new Image();i.o
 async function loadSite(){try{const j=async(u,t)=>{const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw 0;return t?r.text():r.json()},o=[];
 try{const d=new DOMParser().parseFromString(await j(PGURL,1),'text/html');d.querySelectorAll('script,style,noscript').forEach(x=>x.remove());const t=((d.title||'')+'. '+(d.body?d.body.textContent:'')).replace(/\s+/g,' ').trim();if(t.length>80)o.push('Texto de la página '+PGURL+': '+t.slice(0,1500))}catch(e){}
 try{o.push('proyectos.json: '+JSON.stringify(await j(PGURL+'proyectos.json')).slice(0,1500))}catch(e){}
-try{o.push('Repos de GitHub (kaisznes): '+(await j('https://api.github.com/users/kaisznes/repos?per_page=30&sort=pushed')).map(x=>x.name+(x.description?' – '+x.description:'')+(x.language?' ['+x.language+']':'')).join('; ').slice(0,1500))}catch(e){}
+try{o.push('Repos de GitHub (kaisznes): '+(await j('https://api.github.com/users/varkgb/repos?per_page=30&sort=pushed')).map(x=>x.name+(x.description?' – '+x.description:'')+(x.language?' ['+x.language+']':'')).join('; ').slice(0,1500))}catch(e){}
 SITE=o.join('\n')}catch(e){}}
 async function loadModels(){if(!C.k)return;try{let l;
 if(C.p=='gemini'){const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=100',{headers:{'x-goog-api-key':C.k}});if(!r.ok)throw 0;l=(await r.json()).models.filter(x=>(x.supportedGenerationMethods||[]).includes('generateContent')&&/gemini|gemma/.test(x.name)&&!/image|tts|live|embed|aqa|veo/.test(x.name)).map(x=>x.name.replace('models/',''))}
